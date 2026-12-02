@@ -30,7 +30,7 @@ table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;colo
 </style></head><body><div class="app"><aside class="side"><div class="brand"><img src="assets/logo.png" alt="Codina"></div><nav id="nav"></nav><div class="foot">Dades fictícies · demo<br>No connectada al vostre correu ni a cap proveïdor.</div></aside><main id="m"></main></div><div id="modal"></div><div id="toast"></div>
 <script>
 'use strict';
-const KEY='codina-demo-v4';
+const KEY='codina-demo-v5';
 const ST=['Proforma','Bestreta','Fabricació','Inspecció','Embarcament','Trànsit','Duana','Lliurat'];
 const base=()=>({
  orders:[
@@ -64,7 +64,7 @@ const nOpen=()=>S.orders.length, nRisk=()=>S.orders.filter(o=>o.late>=5).length;
 const nRfq=()=>S.rfq.filter(r=>!r.done).length;
 const nDocs=()=>S.orders.reduce((a,o)=>a+Object.values(o.docs).filter(v=>!v).length,0);
 const nParts=()=>S.parts.filter(p=>!p.act).length;
-const mods=[['resum','Resum'],['orders','Comandes a Meera',()=>nRisk()],['rfq','Sol·licituds de clients',()=>nRfq()],['parts','Recanvis',()=>nParts()]];
+const mods=[['resum','Resum'],['orders','Comandes a Meera',()=>nRisk()],['rfq','Sol·licituds de clients',()=>nRfq()],['parts','Recanvis',()=>nParts()],['conf','Confirmacions',()=>nConf()],['leads','Captació de clients']];
 function navr(){$('#nav').innerHTML=mods.map(([id,n,c])=>`<button class="${page===id?'on':''}" onclick="go('${id}')">${n}${c&&c()?`<span class="cnt">${c()}</span>`:''}</button>`).join('')}
 function go(id){page=id;render();scrollTo(0,0)}
 function toast(t){$('#toast').innerHTML=`<div class="toast">${esc(t)}</div>`;clearTimeout(window.tt);window.tt=setTimeout(()=>$('#toast').innerHTML='',3500)}
@@ -132,9 +132,41 @@ function parts(){
   `<div class="panel"><table><thead><tr><th>Client</th><th>Màquina</th><th>Peça</th><th>Estoc</th><th>Necessita</th><th></th></tr></thead><tbody>${S.parts.map(p=>{const ok=p.stock>=p.need;return `<tr><td>${esc(p.cust)}</td><td>${esc(p.mach)}</td><td><b>${esc(p.part)}</b><div class="sub">${p.ref}</div></td><td>${ok?tag(p.stock+' u.','ok'):tag(p.stock+' u.','bad')}</td><td>${p.need} u.</td><td>${p.act==='stock'?tag('Servida d’estoc','ok'):p.act==='meera'?tag('A la comanda de Meera','warn'):ok?`<button class="btn" onclick="partAct('${p.id}','stock')">Servir d’estoc</button>`:`<button class="btn p" onclick="partAct('${p.id}','meera')">Afegir a comanda</button>`}</td></tr>`}).join('')}</tbody></table></div><p class="sub">Agrupar les peces que falten en una sola comanda evita enviaments petits des de l’Índia.</p>`;
 }
 function partAct(id,a){const p=S.parts.find(x=>x.id===id);p.act=a;save();render();toast(a==='stock'?'Marcada com a servida d’estoc.':'Afegida a la propera comanda de recanvis.')}
-function render(){navr();$('#m').innerHTML=({resum,orders,rfq,parts})[page]()}
+
+const CONF0=[
+ {id:'K-1',who:'Meera',ref:'C-2616',what:'Confirmació de la comanda i de la data de fabricació',since:'Proforma rebuda 26/11, sense data de fabricació',st:'pend'},
+ {id:'K-2',who:'Client final',ref:'C-2611',what:'Confirmació d’embarcament i data d’arribada (17/12)',since:'Comanda en trànsit',st:'pend'},
+ {id:'K-3',who:'Client final',ref:'S-118',what:'Confirmació de comanda quan el client accepti l’oferta',since:'Depèn de l’oferta S-118',st:'wait'}];
+if(!S.conf)S.conf=JSON.parse(JSON.stringify(CONF0));
+const nConf=()=>S.conf.filter(k=>k.st==='pend'||(k.st==='wait'&&S.rfq.find(r=>r.id==='S-118'&&r.done))).length;
+function confDraft(k){
+  if(k.id==='K-1')return 'To: Meera sales team\nSubject: Order C-2616 (automatic winder): please confirm production slot\n\nDear Meera team,\n\nWe received your proforma for order C-2616 on 26/11. Before our customer pays the advance, could you confirm in writing:\n1. The production start date once the advance is received.\n2. The expected inspection date and ready-to-ship date.\n3. The shipping terms stated on the proforma.\n\nThis lets us confirm the delivery date to our customer.\n\nBest regards,\nToni Codina\nCODINA Textile Machinery';
+  if(k.id==='K-2')return 'To: [client contact, C-2611]\nSubject: Shipment confirmation, order C-2611\n\nDear [name],\n\nYour twister is on its way. Current status: in transit, expected arrival 17/12. We will confirm customs clearance and delivery to your plant as soon as we have the dates.\n\nDocuments sent with this email: commercial invoice, bill of lading, certificate of origin, EC declaration.\nStill pending from the shipper: packing list.\n\nBest regards,\nToni Codina';
+  return 'To: [client contact, S-118]\nSubject: Order confirmation, offer S-118\n\nDear [name],\n\nThank you for accepting our offer S-118. We confirm: machine, options as accepted in the offer, price and delivery terms as stated in the offer.\nNext steps: proforma invoice, advance payment, and production slot confirmed by the manufacturer.\n\nBest regards,\nToni Codina';
+}
+function confirms(){
+  return hdr('Confirmacions','Confirmacions que falten, a Meera i als clients, amb l’esborrany a punt')+
+  `<div class="panel"><table><thead><tr><th>Amb qui</th><th>Comanda</th><th>Què cal confirmar</th><th>Estat</th><th></th></tr></thead><tbody>${S.conf.map(k=>{const waiting=k.st==='wait'&&!S.rfq.find(r=>r.id==='S-118'&&r.done);const st=k.st==='sent'?tag('Enviada · seguiment a 48 h','n'):waiting?tag('Esperant l’oferta','warn'):tag('Per confirmar','bad');return `<tr><td><b>${k.who}</b></td><td>${k.ref}</td><td>${esc(k.what)}<div class="sub">${esc(k.since)}</div></td><td>${st}</td><td>${k.st==='sent'||waiting?'':`<button class="btn p" onclick="conf('${k.id}')">Veure esborrany</button>`}</td></tr>`}).join('')}</tbody></table></div><p class="sub">L’agent detecta què falta i prepara el missatge; no s’envia res sense l’aprovació de Toni. Les dades són de mostra.</p>`;
+}
+function conf(id){const k=S.conf.find(x=>x.id===id);modal('Confirmació · '+k.ref,`<p class="sub" style="margin-bottom:8px">Esborrany en anglès. Els camps entre claudàtors els omple Toni.</p><div class="mail">${esc(confDraft(k))}</div>`,`<button class="btn" onclick="closeM()">Editar després</button><button class="btn p" onclick="confOk('${id}')">Aprovar i enviar (simulat)</button>`)}
+function confOk(id){const k=S.conf.find(x=>x.id===id);k.st='sent';S.log.unshift(['Ara','Confirmació '+k.ref+' aprovada per Toni. Seguiment a 48 h.']);save();closeM();render();toast('Confirmació enviada (simulat).')}
+const LEADS=[
+ ['Fil i corda per a catifes','Retorcedores ring 1x1 i 2x1, bobinadores','Catifes'],
+ ['Xarxes de pesca','Retorcedores, trenadores noves i usades','Xarxes de pesca'],
+ ['Sacs teixits i embalatge','Doble torsió Rafia DTX, bobinadores automàtiques','Sacs teixits'],
+ ['Tèxtil tècnic','Un sol pas TPRS i iTPRX, DTX-300 per a fibres tècniques','Tèxtil tècnic'],
+ ['Corda i cordills','Màquines de corda, bobinadores, bobines i creels','Corda']];
+function leadDraft(l,used){return `To: [empresa]\nSubject: ${used?'Used':'New'} machinery for ${l[0].toLowerCase()}\n\nDear [name],\n\nWe supply ${used?'used and refurbished':'new'} machines for ${l[0].toLowerCase()}: ${l[1].toLowerCase()}. ${used?'We have units available for immediate delivery.':'Every machine can be adapted to your product.'}\nIf you are planning to renew or extend your production, I would be glad to send you the details of the model that fits.\n\nBest regards,\nToni Codina\nCODINA Textile Machinery`}
+function leads(){
+  const used=S.leadUsed;
+  return hdr('Captació de clients','Perfils de cerca per sector, amb el missatge d’obertura preparat')+
+  `<div class="actions" style="display:flex;gap:8px;margin-bottom:12px"><button class="btn ${used?'':'p'}" onclick="S.leadUsed=0;save();render()">Màquines noves</button><button class="btn ${used?'p':''}" onclick="S.leadUsed=1;save();render()">Màquines usades</button></div>`+
+  `<div class="panel"><table><thead><tr><th>Sector</th><th>Què els podria encaixar</th><th>Empreses trobades</th><th></th></tr></thead><tbody>${LEADS.map((l,i)=>`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td><td><span class="sub">A la demo no n’hi ha cap, per no inventar-ne: amb dades reals sortirien aquí, amb web i contacte públic.</span></td><td><button class="btn" onclick="leadMsg(${i})">Missatge d’obertura</button></td></tr>`).join('')}</tbody></table></div><p class="sub">L’agent busca empreses del sector a fonts públiques, les ordena per encaix i prepara el missatge. Toni escull a qui s’escriu i aprova cada text. Sectors i màquines: els que CODINA ja diu a la seva web.</p>`;
+}
+function leadMsg(i){const l=LEADS[i];modal('Missatge d’obertura · '+l[0],`<p class="sub" style="margin-bottom:8px">Plantilla en anglès amb camps buits. No s’envia res.</p><div class="mail">${esc(leadDraft(l,S.leadUsed))}</div>`,`<button class="btn p" onclick="closeM()">Tancar</button>`)}
+function render(){navr();$('#m').innerHTML=({resum,orders,rfq,parts,conf:confirms,leads})[page]()}
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 try{const h=location.hash.replace('#','');if(h.startsWith('p='))page=h.slice(2).split('&')[0];}catch(e){}
 render();
-try{const h=location.hash;if(/claim=/.test(h))claim(h.match(/claim=([A-Z0-9-]+)/)[1]);if(/offer=/.test(h))offer(h.match(/offer=([A-Z0-9-]+)/)[1]);if(/detail=/.test(h))detail(h.match(/detail=([A-Z0-9-]+)/)[1])}catch(e){}
+try{const h=location.hash;if(/conf=/.test(h))conf(h.match(/conf=([A-Z0-9-]+)/)[1]);if(/lead=/.test(h))leadMsg(+h.match(/lead=(\d)/)[1]);if(/claim=/.test(h))claim(h.match(/claim=([A-Z0-9-]+)/)[1]);if(/offer=/.test(h))offer(h.match(/offer=([A-Z0-9-]+)/)[1]);if(/detail=/.test(h))detail(h.match(/detail=([A-Z0-9-]+)/)[1])}catch(e){}
 </script></body></html>
