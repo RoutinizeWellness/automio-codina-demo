@@ -1,2 +1,150 @@
 <!doctype html>
-<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo codina · datos ficticios</title><link rel="stylesheet" href="assets/style.css"></head><body><div id="root"></div><script src="assets/app.js"></script></body></html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Codina · Comandes, ofertes i recanvis · Demo</title>
+<style>
+:root{--ink:#16181d;--mut:#6a6f78;--line:#e7e5df;--bg:#f4f3ef;--panel:#fff;--neg:#b3382c;--ok:#2f7d4f;--warn:#b7791f;--a:#b3262c;--brand:#15171b}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}.side{width:214px;flex:none;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{background:var(--brand);padding:18px 16px}.brand img{width:100%;max-height:54px;object-fit:contain;object-position:left;display:block}
+nav{display:flex;flex-direction:column;padding:12px 8px;gap:2px}nav button{background:none;border:0;text-align:left;padding:9px 10px;border-radius:6px;display:flex;justify-content:space-between;color:#3b3f46}nav button:hover{background:#f1f0eb}nav button.on{background:#efeee8;color:var(--ink);font-weight:600;box-shadow:inset 3px 0 0 var(--a)}
+.cnt{font-size:11px;color:#fff;background:var(--a);border-radius:9px;padding:0 6px;line-height:17px}
+.foot{margin-top:auto;padding:14px 16px;font-size:11px;color:var(--mut);border-top:1px solid var(--line)}
+main{flex:1;min-width:0;padding:0 28px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0 12px}.top h1{margin:0;font-size:22px}.top small{color:var(--mut)}
+.note{background:#fbf5e4;border:1px dashed #e0cf9a;color:#6b5617;padding:7px 12px;font-size:12px;border-radius:5px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:16px}.kpis>div{padding:14px 16px;border-right:1px solid var(--line)}.kpis>div:last-child{border:0}.kpis b{font-size:26px;display:block;line-height:1.1}.kpis span{color:var(--mut);font-size:12px}.bad{color:var(--neg)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:16px;overflow:hidden}.ph{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.ph h2{margin:0;font-size:14px}.ph small{color:var(--mut);font-size:12px;display:block}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;color:var(--mut);padding:8px 14px;background:#f7f6f2;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.4px}td{padding:10px 14px;border-bottom:1px solid #f0eee8;vertical-align:top}tr:last-child td{border:0}tr.click{cursor:pointer}tr.click:hover td{background:#faf9f5}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:4px;border:1px solid}.t-ok{color:var(--ok);border-color:#bfdcca;background:#f0f8f3}.t-bad{color:var(--neg);border-color:#e8c2bc;background:#fdf3f1}.t-warn{color:var(--warn);border-color:#ead9b3;background:#fdf8ec}.t-n{color:#555;border-color:#ddd;background:#f6f6f4}
+.btn{border:1px solid #cfcdc5;background:#fff;border-radius:5px;padding:6px 12px;font-size:12.5px}.btn:hover{background:#f6f5f1}.btn.p{background:var(--a);border-color:var(--a);color:#fff}.btn.p:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:default}
+.sub{color:var(--mut);font-size:12px}.two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}@media(max-width:1100px){.two{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid #f0eee8}.row:last-child{border:0}.row b{font-weight:600}
+.steps{display:flex;gap:3px;margin:6px 0}.steps i{flex:1;height:6px;border-radius:2px;background:#e6e4dd}.steps i.d{background:#7e8590}.steps i.c{background:var(--a)}.steps.late i.c{background:var(--neg)}
+.slab{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut)}
+.mbg{position:fixed;inset:0;background:rgba(20,22,26,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}.modal{background:#fff;border-radius:8px;max-width:720px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}.mh{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.mh h3{margin:0;font-size:15px}.mb{padding:16px 18px}.mf{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.x{border:0;background:none;font-size:20px;color:var(--mut)}.mail{background:#faf9f6;border:1px solid var(--line);border-radius:6px;padding:12px 14px;white-space:pre-wrap;font-size:13px;line-height:1.55}
+.chk{display:flex;gap:8px;align-items:center;padding:5px 0;font-size:13px}.chk .m{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:#fff}.chk .ok{background:var(--ok)}.chk .no{background:var(--neg)}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f0eee8;font-size:13px}.opt label{display:flex;gap:8px;align-items:center}
+.sw{position:relative;width:34px;height:18px;border-radius:9px;background:#cfcdc5;border:0;padding:0}.sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s}.sw.on{background:var(--ok)}.sw.on::after{left:18px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c1f24;color:#fff;padding:9px 16px;border-radius:6px;font-size:13px;z-index:30}
+.log{padding:10px 16px;font-size:12.5px;border-bottom:1px solid #f0eee8;color:#3b3f46}.log:last-child{border:0}.log time{color:var(--mut);margin-right:8px;font-size:11px}
+</style></head><body><div class="app"><aside class="side"><div class="brand"><img src="assets/logo.png" alt="Codina"></div><nav id="nav"></nav><div class="foot">Dades fictícies · demo<br>No connectada al vostre correu ni a cap proveïdor.</div></aside><main id="m"></main></div><div id="modal"></div><div id="toast"></div>
+<script>
+'use strict';
+const KEY='codina-demo-v2';
+const ST=['Proforma','Bestreta','Fabricació','Inspecció','Embarcament','Trànsit','Duana','Lliurat'];
+const base=()=>({
+ orders:[
+  {id:'C-2611',en:'ring twister RT-120',lab:'',what:'Retorcedora ring 1x1 RT-120',cust:'Filatura d’alfombres · Portugal',sup:'Meera (Surat, Índia)',stage:5,eta:'17/12',promised:'17/12',late:0,val:'38.600 €',docs:{'Factura comercial':1,'Packing list':0,'Bill of lading':1,'Certificat d’origen':1,'Declaració CE':1},claimed:0},
+  {id:'C-2612',en:'DTX-300 winding heads (2 units)',lab:'Sense resposta de Meera',what:'Cap de bobinatge DTX-300 (2 u.)',cust:'Fabricant de corda PP',sup:'Meera (Surat, Índia)',stage:2,eta:'22/12',promised:'10/12',late:12,val:'21.400 €',docs:{'Factura comercial':0,'Packing list':0,'Bill of lading':0,'Certificat d’origen':0,'Declaració CE':0},claimed:0,note:'Fa 9 dies que no hi ha confirmació d’inspecció final.'},
+  {id:'C-2613',en:'2x1 double twister',lab:'Sense data d’inspecció',what:'Doble torsió 2x1',cust:'Taller tèxtil · Marroc',sup:'Meera (Surat, Índia)',stage:3,eta:'—',promised:'19/12',late:6,val:'52.900 €',docs:{'Factura comercial':1,'Packing list':0,'Bill of lading':0,'Certificat d’origen':0,'Declaració CE':0},claimed:0,note:'Falta data d’inspecció i de reserva d’embarcament.'},
+  {id:'C-2614',en:'mini twister (demo unit)',lab:'',what:'Mini twister · demostració',cust:'Estoc / showroom Terrassa',sup:'Meera (Surat, Índia)',stage:6,eta:'05/12',promised:'03/12',late:2,val:'9.800 €',docs:{'Factura comercial':1,'Packing list':1,'Bill of lading':1,'Certificat d’origen':1,'Declaració CE':0},claimed:0,note:'Falta la declaració CE per alliberar-la a duana.'},
+  {id:'C-2615',en:'spare parts lot, 22 references',lab:'Falta el certificat d’origen',what:'Lot de recanvis (22 referències)',cust:'4 clients de postvenda',sup:'Meera (Surat, Índia)',stage:5,eta:'09/12',promised:'03/12',late:6,val:'6.350 €',docs:{'Factura comercial':1,'Packing list':1,'Bill of lading':1,'Certificat d’origen':0,'Declaració CE':1},claimed:0},
+  {id:'C-2616',en:'automatic winder',lab:'',what:'Bobinadora automàtica',cust:'Fabricant de sacs · Catalunya',sup:'Meera (Surat, Índia)',stage:1,eta:'—',promised:'—',late:0,val:'27.800 €',docs:{'Factura comercial':0,'Packing list':0,'Bill of lading':0,'Certificat d’origen':0,'Declaració CE':0},claimed:0,note:'Proforma rebuda 26/11. Bestreta pendent de pagament: ho decidiu vosaltres.'}],
+ rfq:[
+  {id:'S-118',from:'Filatura del nord de Portugal',when:'ahir 17:40',ask:'Necessitem retorcedora per fil de polièster 2/3, uns 120 fusos, per a producció contínua. Termini d’entrega i preu, si us plau.',got:[['Tipus','Retorsió ring'],['Fusos','120'],['Material','Polièster'],['País','Portugal']],match:'Ring Twister RT-120',state:'ready',opts:[['Variador de velocitat',2400,1],['Aturada per trencament de fil',3100,1],['Instal·lació i formació al client',1800,1],['Transport marítim a Lisboa',4200,0]],base:38600},
+  {id:'S-119',from:'Fabricant de xarxes de pesca (Galícia)',when:'avui 08:12',ask:'Busquem trenzadora de 24 fusos. Quin preu té i quan la podeu tenir?',got:[['Tipus','Trenadora'],['Fusos','24'],['Material','—'],['País','Espanya']],match:'Sense model clar',state:'missing',missing:['Diàmetre del cordill o fil','Producció desitjada (kg/h)','Tensió elèctrica de la nau']},
+  {id:'S-120',from:'Taller tèxtil (Marroc)',when:'avui 09:03',ask:'Necessitem cap de bobinatge de recanvi per la DTX-300 que vam comprar el 2024.',got:[['Tipus','Recanvi'],['Màquina','DTX-300'],['País','Marroc']],match:'Passa a Recanvis',state:'parts'}],
+ parts:[
+  {id:'P-1',cust:'Taller tèxtil · Marroc',mach:'Cap de bobinatge DTX-300',part:'Cap de bobinatge complet',ref:'DTX-3-HD01',stock:0,need:1,act:''},
+  {id:'P-2',cust:'Fabricant de corda PP',mach:'DTX-300',part:'Corretja de transmissió',ref:'DTX-3-BT07',stock:6,need:2,act:''},
+  {id:'P-3',cust:'Filatura d’alfombres',mach:'RT-120',part:'Anell de filatura (joc de 12)',ref:'RT1-RG12',stock:0,need:2,act:''},
+  {id:'P-4',cust:'Fabricant de sacs',mach:'Bobinadora manual',part:'Guia de fil ceràmica',ref:'BM-GD-22',stock:14,need:6,act:''},
+  {id:'P-5',cust:'Taller de cordes',mach:'Trenadora 16 fusos',part:'Bobina 10"',ref:'TR-BB-10',stock:0,need:8,act:''}],
+ stock:[
+  {m:'Trenadora usada 16 fusos',loc:'Alacant · taller',price:'14.500 €',web:1,int:2},
+  {m:'Ring twister RT-90 (2019)',loc:'Terrassa · showroom',price:'18.900 €',web:1,int:1},
+  {m:'Bobinadora automàtica usada',loc:'Alacant · taller',price:'9.200 €',web:0,int:0},
+  {m:'Mini twister · demostració',loc:'Terrassa · showroom',price:'9.800 €',web:0,int:3}],
+ log:[['08:02','Llegits 14 correus de Meera, clients i transitari. 3 d’ells canvien una data prevista.'],['08:05','C-2612 sense resposta de Meera des de fa 9 dies: preparada reclamació en anglès.'],['08:11','S-118 i S-120 classificades. S-119 incompleta: preparades 3 preguntes per al client.'],['08:20','C-2614: detectat que falta la declaració CE abans de duana.']],
+ pageSt:{}
+});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.orders)S=base();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let page='resum';
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n.toLocaleString('ca-ES')+' €';
+const tag=(t,c)=>`<span class="tag t-${c}">${esc(t)}</span>`;
+const late=o=>o.late>0&&!o.claimed;
+const nOpen=()=>S.orders.length, nRisk=()=>S.orders.filter(o=>o.late>=5).length;
+const nRfq=()=>S.rfq.filter(r=>!r.done).length;
+const nDocs=()=>S.orders.reduce((a,o)=>a+Object.values(o.docs).filter(v=>!v).length,0);
+const nParts=()=>S.parts.filter(p=>!p.act).length;
+const mods=[['resum','Resum'],['orders','Comandes a Meera',()=>nRisk()],['rfq','Sol·licituds de clients',()=>nRfq()],['parts','Recanvis',()=>nParts()],['stock','Estoc i showroom']];
+function navr(){$('#nav').innerHTML=mods.map(([id,n,c])=>`<button class="${page===id?'on':''}" onclick="go('${id}')">${n}${c&&c()?`<span class="cnt">${c()}</span>`:''}</button>`).join('')}
+function go(id){page=id;render();scrollTo(0,0)}
+function toast(t){$('#toast').innerHTML=`<div class="toast">${esc(t)}</div>`;clearTimeout(window.tt);window.tt=setTimeout(()=>$('#toast').innerHTML='',3500)}
+function modal(h,b,f=''){$('#modal').innerHTML=`<div class="mbg" onclick="if(event.target===this)closeM()"><div class="modal"><div class="mh"><h3>${h}</h3><button class="x" onclick="closeM()" aria-label="Tancar">×</button></div><div class="mb">${b}</div>${f?`<div class="mf">${f}</div>`:''}</div></div>`}
+function closeM(){$('#modal').innerHTML=''}
+function hdr(t,s){return `<div class="top"><div><h1>${t}</h1><small>${s}</small></div></div><div class="note">Dades fictícies · demo. Cap dada és real; cap correu surt. L’agent prepara, vosaltres aprovau.</div>`}
+function steps(o){return `<div class="steps ${o.late>=5?'late':''}">${ST.map((s,i)=>`<i class="${i<o.stage?'d':i===o.stage?'c':''}"></i>`).join('')}</div><div class="slab"><span>${ST[o.stage]}</span><span>${o.eta==='—'?'sense data':'arriba '+o.eta}</span></div>`}
+function stTag(o){return o.claimed?tag('Reclamat','n'):o.late>=5?tag('En risc · +'+o.late+' d','bad'):o.late>0?tag('Lleu retard · +'+o.late+' d','warn'):tag('En data','ok')}
+function resum(){
+  const act=S.orders.filter(o=>o.late>=5&&!o.claimed||o.id==='C-2614'&&!o.fixed||o.id==='C-2616'&&!o.fixed);
+  return hdr('Resum','Compres a Meera, ofertes i postvenda · dijous 3 des')+
+  `<div class="kpis"><div><b>${nOpen()}</b><span>Comandes obertes a Meera</span></div><div><b class="${nRisk()?'bad':''}">${nRisk()}</b><span>En risc de retard (5 d o més)</span></div><div><b>${nRfq()}</b><span>Sol·licituds de client sense resposta</span></div><div><b>${nDocs()}</b><span>Documents d’enviament que falten</span></div></div>`+
+  `<div class="two"><div class="panel"><div class="ph"><div><h2>Requereixen acció avui</h2><small>L’agent ho ha detectat; la decisió és vostra</small></div></div>${
+   S.orders.filter(o=>(o.late>=5&&!o.claimed)||(o.id==='C-2614'&&!o.fixed)||(o.id==='C-2616'&&!o.paid)).map(o=>{
+     const lab=o.id==='C-2614'?'Falta la declaració CE':o.id==='C-2616'?'Bestreta pendent de pagament':(o.lab||'Retard')+' · +'+o.late+' d';
+     const bt=o.id==='C-2616'?`<button class="btn" onclick="payAsk()">Veure proforma</button>`:`<button class="btn p" onclick="claim('${o.id}')">${o.id==='C-2614'?'Demanar document':'Reclamar'}</button>`;
+     return `<div class="row"><div><b>${o.id}</b> <span class="sub">${esc(o.what)}</span><div class="sub">${lab}</div></div>${bt}</div>`}).join('')||'<div class="row sub">Res pendent.</div>'}</div>
+  <div class="panel"><div class="ph"><div><h2>Què ha fet l’agent aquest matí</h2><small>Sense tocar res fora de la safata</small></div></div>${S.log.map(l=>`<div class="log"><time>${l[0]}</time>${esc(l[1])}</div>`).join('')}</div></div>`+
+  `<div class="panel"><div class="ph"><div><h2>Comandes en curs</h2><small>Del proforma fins al lliurament</small></div><button class="btn" onclick="go('orders')">Veure totes</button></div><table><thead><tr><th>Comanda</th><th>Client</th><th style="width:30%">Estat</th><th>Termini</th></tr></thead><tbody>${S.orders.slice(0,5).map(o=>`<tr class="click" onclick="detail('${o.id}')"><td><b>${o.id}</b><div class="sub">${esc(o.what)}</div></td><td>${esc(o.cust)}</td><td>${steps(o)}</td><td>${stTag(o)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function orders(){
+  return hdr('Comandes a Meera','Seguiment de cada compra: bestreta, fabricació, inspecció, embarcament, trànsit i duana')+
+  `<div class="panel"><table><thead><tr><th>Comanda</th><th>Client final</th><th style="width:28%">Fase</th><th>Prometut</th><th>Documents</th><th>Estat</th></tr></thead><tbody>${S.orders.map(o=>{const miss=Object.values(o.docs).filter(v=>!v).length;return `<tr class="click" onclick="detail('${o.id}')"><td><b>${o.id}</b><div class="sub">${esc(o.what)}</div><div class="sub">${esc(o.val)}</div></td><td>${esc(o.cust)}</td><td>${steps(o)}</td><td>${o.promised}</td><td>${miss?tag(miss+' pendents','warn'):tag('Complet','ok')}</td><td>${stTag(o)}</td></tr>`}).join('')}</tbody></table></div><p class="sub">Clica una comanda per veure els documents, la nota de l’agent i preparar la reclamació.</p>`;
+}
+function detail(id){
+  const o=S.orders.find(x=>x.id===id);
+  modal(o.id+' · '+esc(o.what),`<div class="sub" style="margin-bottom:10px">${esc(o.cust)} · ${esc(o.sup)} · ${esc(o.val)}</div>${steps(o)}${o.note?`<p style="margin:12px 0"><b>Nota de l’agent:</b> ${esc(o.note)}</p>`:''}<h3 style="margin:14px 0 4px;font-size:13px">Documents de l’enviament</h3>${Object.entries(o.docs).map(([k,v])=>`<div class="chk"><span class="m ${v?'ok':'no'}">${v?'✓':'!'}</span>${k}${v?'':' <span class="sub">· falta</span>'}</div>`).join('')}`,
+  `<button class="btn" onclick="closeM()">Tancar</button>${o.late>0&&!o.claimed?`<button class="btn p" onclick="claim('${o.id}')">Preparar reclamació</button>`:''}`);
+}
+function claimText(o){
+  const EN={'Factura comercial':'commercial invoice','Packing list':'packing list','Bill of lading':'bill of lading','Certificat d’origen':'certificate of origin','Declaració CE':'CE declaration'};const miss=Object.entries(o.docs).filter(([k,v])=>!v).map(([k])=>EN[k]);
+  const lines=[`Dear Meera team,`,``,`We are following up on our order ${o.id} (${o.en}). The date we agreed was ${o.promised}.`];
+  if(o.id==='C-2612')lines.push(`We have had no update on the final inspection for 9 days and the current estimate is ${o.eta}.`);
+  if(o.id==='C-2613')lines.push(`We still do not have a final inspection date or a shipping booking.`);
+  if(o.id==='C-2614')lines.push(`The unit is at customs and we are missing the CE declaration to release it.`);
+  if(o.id==='C-2615')lines.push(`The shipment is on its way but the certificate of origin is missing.`);
+  if(o.id==='C-2611')lines.push(`The shipment is on its way.`);
+  if(o.stage>=4&&o.id!=='C-2614'&&miss.length)lines.push(`Could you also send: ${miss.join(', ')}?`);
+  lines.push(``,`Could you please confirm the new date${o.stage>=4?' and the missing documents':''} by tomorrow? Our customer is waiting.`,``,`Best regards,`,`Toni Codina`);
+  return lines.join('\n');
+}
+function claim(id){
+  const o=S.orders.find(x=>x.id===id);
+  modal('Reclamació a Meera · '+o.id,`<p class="sub" style="margin-bottom:8px">Esborrany en anglès, amb el to i la firma de Toni. No s’envia fins que l’aprovis.</p><div class="mail">${esc(claimText(o))}</div>`,`<button class="btn" onclick="closeM()">Editar després</button><button class="btn p" onclick="doClaim('${id}')">Aprovar i enviar (simulat)</button>`);
+}
+function doClaim(id){const o=S.orders.find(x=>x.id===id);o.claimed=1;if(id==='C-2614')o.fixed=1;S.log.unshift(['Ara','Reclamació de '+id+' aprovada per Toni. L’agent farà seguiment i avisa si no hi ha resposta en 48 h.']);save();closeM();render();toast('Reclamació enviada (simulat). Seguiment programat a 48 h.')}
+function payAsk(){modal('C-2616 · bestreta','<p>La proforma de Meera demana el 30% de bestreta abans de començar la fabricació. L’agent no paga res ni prepara cap transferència sense el teu vistiplau.</p><div class="mail">Import de la bestreta: 8.340 €\nTermini indicat a la proforma: 08/12\nEfecte si no es paga: la fabricació no comença i la data prometuda al client s’endarrereix.</div>','<button class="btn" onclick="closeM()">Tancar</button><button class="btn p" onclick="payOk()">Ho gestiono jo</button>')}
+function payOk(){const o=S.orders.find(x=>x.id==='C-2616');o.paid=1;save();closeM();render();toast('Marcat. L’agent revisarà la confirmació de fabricació.')}
+function rfq(){
+  return hdr('Sol·licituds de clients','Correus que demanen màquina o recanvi, ja classificats i amb l’oferta preparada quan hi ha dades')+
+  S.rfq.map(r=>`<div class="panel"><div class="ph"><div><h2>${r.id} · ${esc(r.from)}</h2><small>${r.when}</small></div>${r.done?tag('Oferta aprovada (simulat)','ok'):r.state==='ready'?tag('Oferta preparada','warn'):r.state==='missing'?tag('Falten dades','bad'):tag('Passa a Recanvis','n')}</div><div style="padding:14px 16px"><div class="mail" style="margin-bottom:12px">${esc(r.ask)}</div><div class="sub" style="margin-bottom:6px">Que ha entès l’agent</div><div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">${r.got.map(g=>`<div><div class="sub">${g[0]}</div><b>${esc(g[1])}</b></div>`).join('')}<div><div class="sub">Model proposat</div><b>${esc(r.match)}</b></div></div>${r.state==='ready'&&!r.done?`<button class="btn p" onclick="offer('${r.id}')">Veure i ajustar l’oferta</button>`:r.state==='missing'?`<button class="btn p" onclick="askMore('${r.id}')">Veure les preguntes per al client</button>`:r.state==='parts'?`<button class="btn" onclick="go('parts')">Anar a Recanvis</button>`:''}</div></div>`).join('');
+}
+function offerTotal(r){return r.base+r.opts.reduce((a,o)=>a+(o[2]?o[1]:0),0)}
+function offer(id){
+  const r=S.rfq.find(x=>x.id===id);
+  modal('Oferta '+r.id+' · '+esc(r.match),`<div class="opt"><span><b>Ring Twister RT-120 · 120 fusos</b></span><b>${eur(r.base)}</b></div>${r.opts.map((o,i)=>`<div class="opt"><label><button class="sw ${o[2]?'on':''}" onclick="togOpt('${id}',${i})" aria-label="${esc(o[0])}"></button>${esc(o[0])}</label><span>${eur(o[1])}</span></div>`).join('')}<div class="opt" style="border:0"><b>Total sense IVA</b><b style="font-size:18px">${eur(offerTotal(r))}</b></div><p class="sub" style="margin-top:8px">Preus de mostra. En real, l’agent agafa la vostra tarifa i el cost de Meera; el marge el decidiu vosaltres.</p>`,`<button class="btn" onclick="closeM()">Tancar</button><button class="btn p" onclick="approveOffer('${id}')">Aprovar esborrany</button>`);
+}
+function togOpt(id,i){const r=S.rfq.find(x=>x.id===id);r.opts[i][2]=r.opts[i][2]?0:1;save();offer(id)}
+function approveOffer(id){const r=S.rfq.find(x=>x.id===id);r.done=1;S.log.unshift(['Ara','Oferta '+id+' aprovada per Toni ('+eur(offerTotal(r))+'). Preparat el correu al client; seguiment a 3 dies.']);save();closeM();render();toast('Oferta aprovada (simulat). Seguiment a 3 dies.')}
+function askMore(id){const r=S.rfq.find(x=>x.id===id);modal('Preguntes per a '+r.id,`<p class="sub" style="margin-bottom:8px">Per poder fer l’oferta falta això. Esborrany de resposta:</p><div class="mail">${esc('Hola,\n\nGràcies pel teu interès. Per preparar-te una oferta ajustada necessitem saber:\n'+r.missing.map(m=>'- '+m).join('\n')+'\n\nAmb això et responem amb preu i termini.\n\nToni Codina')}</div>`,'<button class="btn" onclick="closeM()">Tancar</button><button class="btn p" onclick="closeM();toast(\'Resposta enviada (simulat).\')">Aprovar i enviar (simulat)</button>')}
+function parts(){
+  const merge=S.parts.filter(p=>p.act==='meera').length;
+  return hdr('Recanvis','Peticions de postvenda creuades amb l’estoc de Terrassa i Alacant')+
+  `<div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div><b>${S.parts.length}</b><span>Peticions obertes</span></div><div><b>${S.parts.filter(p=>p.act==='stock').length}</b><span>Servides d’estoc</span></div><div><b>${merge}</b><span>Afegides a la propera comanda de recanvis a Meera (tanca 12/12)</span></div></div>`+
+  `<div class="panel"><table><thead><tr><th>Client</th><th>Màquina</th><th>Peça</th><th>Estoc</th><th>Necessita</th><th></th></tr></thead><tbody>${S.parts.map(p=>{const ok=p.stock>=p.need;return `<tr><td>${esc(p.cust)}</td><td>${esc(p.mach)}</td><td><b>${esc(p.part)}</b><div class="sub">${p.ref}</div></td><td>${ok?tag(p.stock+' u.','ok'):tag(p.stock+' u.','bad')}</td><td>${p.need} u.</td><td>${p.act==='stock'?tag('Servida d’estoc','ok'):p.act==='meera'?tag('A la comanda de Meera','warn'):ok?`<button class="btn" onclick="partAct('${p.id}','stock')">Servir d’estoc</button>`:`<button class="btn p" onclick="partAct('${p.id}','meera')">Afegir a comanda</button>`}</td></tr>`}).join('')}</tbody></table></div><p class="sub">Agrupar les peces que falten en una sola comanda evita enviaments petits des de l’Índia.</p>`;
+}
+function partAct(id,a){const p=S.parts.find(x=>x.id===id);p.act=a;save();render();toast(a==='stock'?'Marcada com a servida d’estoc.':'Afegida a la propera comanda de recanvis.')}
+function stockPage(){
+  return hdr('Estoc i showroom','Màquines usades i de demostració, amb interessats i publicació a la web')+
+  `<div class="panel"><table><thead><tr><th>Màquina</th><th>Ubicació</th><th>Preu</th><th>Interessats</th><th>A la web</th></tr></thead><tbody>${S.stock.map((s,i)=>`<tr><td><b>${esc(s.m)}</b></td><td>${s.loc}</td><td>${s.price}</td><td>${s.int?tag(s.int+' consultes','warn'):'<span class="sub">cap</span>'}</td><td><button class="sw ${s.web?'on':''}" onclick="togWeb(${i})" aria-label="Publicada a la web"></button> <span class="sub">${s.web?'publicada':'no publicada'}</span></td></tr>`).join('')}</tbody></table></div><p class="sub">Una consulta per una màquina usada queda enllaçada a la fitxa perquè Toni vegi quanta demanda té cada unitat.</p>`;
+}
+function togWeb(i){S.stock[i].web=S.stock[i].web?0:1;save();render()}
+function render(){navr();$('#m').innerHTML=({resum,orders,rfq,parts,stock:stockPage})[page]()}
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+try{const h=location.hash.replace('#','');if(h.startsWith('p='))page=h.slice(2).split('&')[0];}catch(e){}
+render();
+try{const h=location.hash;if(/claim=/.test(h))claim(h.match(/claim=([A-Z0-9-]+)/)[1]);if(/offer=/.test(h))offer(h.match(/offer=([A-Z0-9-]+)/)[1]);if(/detail=/.test(h))detail(h.match(/detail=([A-Z0-9-]+)/)[1])}catch(e){}
+</script></body></html>
